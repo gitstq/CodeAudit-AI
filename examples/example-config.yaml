@@ -1,0 +1,42 @@
+# CodeAudit-AI Configuration Example
+
+# Global exclude patterns
+exclude_patterns:
+  - "*.min.js"
+  - "vendor/"
+  - "node_modules/"
+  - "__pycache__/"
+  - ".git/"
+  - ".venv/"
+
+# File patterns to include
+include_patterns:
+  - "*.py"
+  - "*.js"
+  - "*.ts"
+  - "*.go"
+  - "*.rs"
+  - "*.java"
+
+# Maximum file size to analyze (KB)
+max_file_size_kb: 500
+
+# Rule configurations
+rules:
+  - id: SEC001
+    enabled: true
+    severity: critical
+  - id: SEC002
+    enabled: true
+  - id: PERF001
+    enabled: true
+  - id: MAINT001
+    enabled: true
+    # Custom max line length
+    custom_config:
+      max_length: 120
+
+# LLM enhancement (optional)
+enable_llm: false
+llm_provider: openai
+llm_model: gpt-4

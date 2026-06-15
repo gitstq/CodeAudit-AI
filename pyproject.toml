@@ -1,0 +1,70 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codeaudit-ai"
+version = "1.0.0"
+description = "AI-powered code audit and intelligent optimization plan generator - zero LLM dependency, multi-language support"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "CodeAudit Team", email = "codeaudit@example.com"}
+]
+keywords = ["code-audit", "security", "static-analysis", "cli", "devops", "ai"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Security",
+]
+requires-python = ">=3.10"
+dependencies = [
+    "click>=8.1.0",
+    "rich>=13.0.0",
+    "pydantic>=2.0.0",
+    "jinja2>=3.1.0",
+    "pyyaml>=6.0",
+    "pathspec>=0.11.0",
+]
+
+[project.optional-dependencies]
+llm = ["openai>=1.0.0", "anthropic>=0.18.0"]
+all = ["openai>=1.0.0", "anthropic>=0.18.0"]
+dev = ["pytest>=7.0.0", "pytest-cov>=4.0.0", "black>=23.0.0", "isort>=5.12.0", "flake8>=6.0.0", "mypy>=1.0.0"]
+
+[project.scripts]
+codeaudit = "codeaudit_ai.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/yourusername/CodeAudit-AI"
+Repository = "https://github.com/yourusername/CodeAudit-AI"
+Issues = "https://github.com/yourusername/CodeAudit-AI/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["codeaudit_ai*"]
+
+[tool.black]
+line-length = 100
+target-version = ['py310']
+
+[tool.isort]
+profile = "black"
+line_length = 100
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "--cov=codeaudit_ai --cov-report=term-missing --cov-report=html"
